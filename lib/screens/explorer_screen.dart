@@ -6,6 +6,7 @@ import '../widgets/country_card.dart';
 import '../widgets/error_view.dart';
 import '../widgets/loading_view.dart';
 import '../widgets/search_form.dart';
+import 'country_detail_screen.dart';
 
 /// Pantalla principal: lista dinámica de países con búsqueda y estados
 /// de carga, error y vacío (R1, R4, R5).
@@ -88,9 +89,12 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
           final country = _countries[index];
           return CountryCard(
             country: country,
-            onTap: () {
-              // TODO(Paso 9): navegar a CountryDetailScreen pasando `country`.
-            },
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => CountryDetailScreen(country: country),
+              ),
+            ),
           );
         },
       ),
