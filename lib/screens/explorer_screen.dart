@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/country.dart';
+import '../providers/favorites_provider.dart';
 import '../services/country_service.dart';
 import '../widgets/country_card.dart';
 import '../widgets/error_view.dart';
 import '../widgets/loading_view.dart';
 import '../widgets/search_form.dart';
 import 'country_detail_screen.dart';
+import 'favorites_screen.dart';
 
 /// Pantalla principal: lista dinámica de países con búsqueda y estados
 /// de carga, error y vacío (R1, R4, R5).
@@ -135,7 +138,24 @@ class _ExplorerScreenState extends State<ExplorerScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('GeoExplore'),
-        // TODO(Paso 10): botón de favoritos con badge (FavoritesProvider).
+        actions: [
+          Consumer<FavoritesProvider>(
+            builder: (context, provider, child) {
+              return IconButton(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+                ),
+                tooltip: 'Favoritos',
+                icon: Badge(
+                  label: Text('${provider.count}'),
+                  isLabelVisible: provider.count > 0,
+                  child: const Icon(Icons.favorite),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [
