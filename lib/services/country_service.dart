@@ -78,6 +78,7 @@ class CountryService {
   }
 
   void _sortByName(List<Country> countries) {
+    if (countries.length < 2) return;
     countries.sort(
       (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
     );
