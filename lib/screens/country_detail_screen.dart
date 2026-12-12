@@ -72,8 +72,14 @@ class CountryDetailScreen extends StatelessWidget {
             label: 'Población',
             value: _formatPopulation(country.population),
           ),
-          _InfoRow(label: 'Idiomas', value: country.languages.join(', ')),
-          _InfoRow(label: 'Monedas', value: country.currencies.join(', ')),
+          _InfoRow(label: 'Superficie', value: _formatArea(country.area)),
+          _InfoRow(
+            label: 'Idiomas oficiales',
+            value: country.languages.join(', '),
+          ),
+          _InfoRow(label: 'Monedas', value: _formatCurrencies()),
+          if (country.usesUsd) _buildUsdBadge(),
+          _InfoRow(label: 'Fronteras', value: country.borders.join(', ')),
         ],
       ),
     );
@@ -100,8 +106,53 @@ class CountryDetailScreen extends StatelessWidget {
     );
   }
 
-  String _formatPopulation(int population) {
-    final digits = population.toString();
+  /// Aviso visual cuando el país utiliza el dólar estadounidense (USD).
+  Widget _buildUsdBadge() {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.green.shade50,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.green.shade300),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.attach_money, size: 20, color: Colors.green.shade700),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'Este país utiliza el dólar estadounidense (USD) entre sus monedas.',
+              style: TextStyle(color: Colors.green.shade800),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Formatea las monedas añadiendo su código ISO (ej. `USD`).
+  String _formatCurrencies() {
+    final parts = <String>[];
+    for (var i = 0; i < country.currencies.length; i++) {
+      final code =
+          i < country.currencyCodes.length ? country.currencyCodes[i] : '';
+      parts.add(
+        code.isEmpty ? country.currencies[i] : '${country.currencies[i]} · $code',
+      );
+    }
+    return parts.join(', ');
+  }
+
+  String _formatPopulation(int population) => _formatThousands(population);
+
+  String _formatArea(double area) {
+    if (area <= 0) return '';
+    return '${_formatThousands(area.round())} km²';
+  }
+
+  String _formatThousands(int value) {
+    final digits = value.toString();
     final buffer = StringBuffer();
     for (int i = 0; i < digits.length; i++) {
       if (i > 0 && (digits.length - i) % 3 == 0) {

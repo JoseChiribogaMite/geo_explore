@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 import 'package:geo_explore/providers/favorites_provider.dart';
 
@@ -61,4 +62,39 @@ void main() {
 
     expect(provider.count, 0);
   });
+
+  test('toggleFavorite revierte y notifica si falla la persistencia', () async {
+    // Restablece la caché de SharedPreferences y luego inyecta un store
+    // que lanza una excepción en cada escritura (simula un disco lleno).
+    SharedPreferences.setMockInitialValues({});
+    SharedPreferencesStorePlatform.instance = _ThrowingPreferencesStore();
+
+    final provider = FavoritesProvider();
+    await provider.loadFavorites();
+
+    var notifications = 0;
+    provider.addListener(() => notifications++);
+
+    await expectLater(
+      provider.toggleFavorite('ECU'),
+      throwsA(isA<Exception>()),
+    );
+
+    // El cambio en memoria se revirtió y se notificó (agregar + revertir),
+    // de modo que la UI no queda desincronizada del disco.
+    expect(provider.isFavorite('ECU'), isFalse);
+    expect(provider.count, 0);
+    expect(notifications, 2);
+  });
+}
+
+/// Store de prueba que falla en toda escritura, para verificar el
+/// mecanismo de revert de [FavoritesProvider] ante errores de persistencia.
+class _ThrowingPreferencesStore extends InMemorySharedPreferencesStore {
+  _ThrowingPreferencesStore() : super.empty();
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) {
+    throw Exception('Fallo simulado al escribir en disco');
+  }
 }
