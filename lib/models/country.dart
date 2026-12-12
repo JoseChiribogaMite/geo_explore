@@ -28,11 +28,20 @@ class Country {
   /// Población total.
   final int population;
 
+  /// Superficie territorial en km² (`0` si la API no la informa).
+  final double area;
+
   /// Nombres de idiomas hablados (ej. `Spanish`).
   final List<String> languages;
 
   /// Monedas formateadas (ej. `United States dollar ($)`).
   final List<String> currencies;
+
+  /// Códigos ISO de moneda (ej. `USD`), alineados por índice con [currencies].
+  final List<String> currencyCodes;
+
+  /// Códigos alpha3 de los países fronterizos (ej. `COL`, `PER`).
+  final List<String> borders;
 
   const Country({
     required this.code,
@@ -43,9 +52,15 @@ class Country {
     required this.region,
     required this.subregion,
     required this.population,
+    this.area = 0,
     required this.languages,
     required this.currencies,
+    this.currencyCodes = const [],
+    this.borders = const [],
   });
+
+  /// Indica si el país utiliza el dólar estadounidense entre sus monedas.
+  bool get usesUsd => currencyCodes.any((code) => code.toUpperCase() == 'USD');
 
   /// Construye un [Country] de forma resiliente ante campos ausentes o nulos.
   ///
@@ -90,6 +105,7 @@ class Country {
 
     final rawCurrencies = json['currencies'];
     final parsedCurrencies = <String>[];
+    final parsedCurrencyCodes = <String>[];
     final Iterable<dynamic> currencyItems = rawCurrencies is List
         ? rawCurrencies
         : (rawCurrencies is Map<String, dynamic>
@@ -98,10 +114,18 @@ class Country {
     for (final currency in currencyItems.whereType<Map<String, dynamic>>()) {
       final currencyName = currency['name']?.toString() ?? '';
       final symbol = currency['symbol']?.toString() ?? '';
+      final code = currency['code']?.toString() ?? '';
       final formatted = symbol.isNotEmpty ? '$currencyName ($symbol)' : currencyName;
       if (formatted.isNotEmpty) {
         parsedCurrencies.add(formatted);
+        parsedCurrencyCodes.add(code.toUpperCase());
       }
+    }
+
+    final rawBorders = json['borders'];
+    final parsedBorders = <String>[];
+    if (rawBorders is List) {
+      parsedBorders.addAll(rawBorders.whereType<String>());
     }
 
     return Country(
@@ -113,8 +137,11 @@ class Country {
       region: json['region']?.toString() ?? 'Sin región',
       subregion: json['subregion']?.toString() ?? 'Sin subregión',
       population: (json['population'] as num?)?.toInt() ?? 0,
+      area: (json['area'] as num?)?.toDouble() ?? 0,
       languages: parsedLanguages,
       currencies: parsedCurrencies,
+      currencyCodes: parsedCurrencyCodes,
+      borders: parsedBorders,
     );
   }
 
@@ -127,8 +154,11 @@ class Country {
         'region': region,
         'subregion': subregion,
         'population': population,
+        'area': area,
+        'borders': borders,
         'languages': languages.map((l) => {'name': l}).toList(),
         'currencies': currencies.map((c) => {'name': c}).toList(),
+        'currencyCodes': currencyCodes,
       };
 
   @override
