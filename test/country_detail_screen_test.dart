@@ -92,12 +92,13 @@ void main() {
     expect(find.textContaining('dólar estadounidense (USD)'), findsNothing);
   });
 
-  testWidgets('muestra fronteras y "Sin información" cuando no las hay',
+  testWidgets('muestra las fronteras como chips y el aviso cuando no las hay',
       (tester) async {
     await _pumpTall(tester, _ecuador);
-    expect(find.text('COL, PER'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'COL'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'PER'), findsOneWidget);
 
     await _pumpTall(tester, _suiza);
-    expect(find.text('Sin información'), findsOneWidget);
+    expect(find.text('Sin fronteras terrestres'), findsOneWidget);
   });
 }
