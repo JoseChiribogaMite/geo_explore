@@ -16,8 +16,8 @@
 - **Asignatura:** Programación para Dispositivos Móviles (Programación IV)
 - **Institución:** Universidad Ecotec
 - **Docente:** Gregorio Cruz
-- **Integrante 2:** *pendiente*
-- **Integrante 3:** *pendiente*
+- **Integrante 2 (B):** Javier Cueva — [@javierfcueva](https://github.com/javierfcueva) (repo: [leakradar](https://github.com/javierfcueva/leakradar))
+- **Integrante 3 (C):** Karen — [@Karensoporte](https://github.com/Karensoporte) (repo: [repositoriokarencons_ecotec](https://github.com/Karensoporte/repositoriokarencons_ecotec))
 
 ## 3. Capturas de pantalla
 
@@ -27,6 +27,7 @@
 | Búsqueda | ![Búsqueda](docs/screenshots/busqueda.png) |
 | Búsqueda sin resultados | ![Búsqueda vacía](docs/screenshots/busqueda_vacia.png) |
 | Detalle del país | ![Detalle](docs/screenshots/detalle.png) |
+| Detalle ampliado (superficie, monedas, fronteras) | ![Detalle ampliado](docs/screenshots/actualizacion_detalles.png) |
 | Favoritos | ![Favoritos](docs/screenshots/favoritos.png) |
 | Carga inicial | ![Iniciando](docs/screenshots/iniciando.png) |
 | Estado de carga | ![Cargando](docs/screenshots/cargando.png) |
@@ -41,6 +42,7 @@
 - Búsqueda por nombre con `Form` + `TextFormField` y 3 reglas de validación.
 - Navegación lista → detalle pasando el objeto `Country`.
 - Detalle con bandera grande, nombre oficial, código, capital, región, población, idiomas y monedas.
+- Detalle ampliado: superficie territorial, códigos ISO de moneda (distintivo USD) y países fronterizos.
 - Favoritos compartidos entre pantallas con **Provider** (`ChangeNotifier` + `MultiProvider`).
 - Persistencia local de códigos favoritos con **shared_preferences**.
 - Estados de carga (`LoadingView`), error (`ErrorView` con "Reintentar") y vacío.
@@ -60,7 +62,7 @@
 
 ## 5. Tecnologías y paquetes
 
-- **Flutter 3.50.2** / **Dart 3.14.2** (Sound Null Safety).
+- **Flutter 3.50.3** / **Dart 3.14.3** (Sound Null Safety).
 - **material_ui 1.13.0** — librería de widgets Material (reemplazo de `material.dart` en este SDK).
 - **http 1.6.0** — consumo REST.
 - **provider 6.1.5+1** — gestión de estado.
@@ -81,7 +83,7 @@ Verificación:
 
 ```bash
 flutter analyze   # 0 issues
-flutter test      # 17 tests, todos pasan
+flutter test      # 27 tests, todos pasan
 ```
 
 ## 7. Investigación aplicada: gestión de estado con Provider
@@ -143,13 +145,22 @@ Future<void> toggleFavorite(String code) async {
 
 ## 8. Colaboración en GitHub
 
-*Pendiente — se completa al confirmar el equipo (integrantes B y C) y realizar la rotación de aportes.*
+Rotación A/B/C del equipo: cada estudiante entrega una mejora **funcional** a un compañero y una mejora de **calidad** al otro.
 
 | Estudiante | Mejora funcional en | Mejora de calidad en |
 |---|---|---|
-| A: Josue Chiriboga | B: *pendiente* | C: *pendiente* |
-| B: *pendiente* | C: *pendiente* | A: Josue Chiriboga |
-| C: *pendiente* | A: Josue Chiriboga | B: *pendiente* |
+| A: Josue Chiriboga | B: Javier Cueva | C: Karen |
+| B: Javier Cueva | C: Karen | A: Josue Chiriboga |
+| C: Karen | A: Josue Chiriboga | B: Javier Cueva |
+
+### Aportes de Josue (A) a los repos de los compañeros
+
+- **Mejora funcional → `javierfcueva/leakradar`:** compartir una brecha desde su pantalla de detalle — servicio `BreachShareService` con mensaje localizado, botón de compartir (`share_plus`) y cobertura de tests. Rama `feature/JoseChiribogaMite-compartir-brecha` (4 commits).
+- **Mejora de calidad → `Karensoporte/repositoriokarencons_ecotec`:** robustez del consumo REST — `ApiService` con timeout (10 s), decodificación UTF-8 y errores descriptivos; blindaje de `AlmacenamientoService` ante datos corruptos; parseo null-safe de ids; +9 pruebas unitarias (13/13 en total). Rama `fix/JoseChiribogaMite-robustez-api` (4 commits).
+
+### PR recibidos en `geo_explore`
+
+Los Pull Requests de B y C se listarán aquí con su autor y enlace una vez recibidos y fusionados.
 
 ## 9. Uso de inteligencia artificial
 
@@ -157,5 +168,6 @@ Se utilizó **CodeWhale (deepseek-v4-pro)** como asistente de desarrollo para: g
 
 ## 10. APK o video de demostración
 
-- **APK en GitHub Releases:** *pendiente* (`flutter build apk --release`, tag `v1.0.0`).
-- **Video demo (2–3 min):** *pendiente*.
+- **APK en GitHub Releases:** [app-release.apk — v1.0.0](https://github.com/JoseChiribogaMite/geo_explore/releases/tag/v1.0.0) (47.8 MB, publicada el 2026-12-11).
+  - SHA-256: `f80d52cbaeb1b2fef70f52a3e06caa418698c480ce8329b3ef534c1b449c88a3`
+- **Video demo (2–3 min):** no requerido (Opción 1: APK publicada en Releases).
