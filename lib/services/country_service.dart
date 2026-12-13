@@ -36,6 +36,21 @@ class CountryService {
     return countries;
   }
 
+  /// Obtiene un país por su código alpha3 (ej. `COL`).
+  ///
+  /// Lanza una excepción si el código no existe o si falla la petición.
+  Future<Country> fetchByCode(String code) async {
+    final normalized = code.trim().toUpperCase();
+    final encoded = Uri.encodeComponent(normalized);
+    // Con isSearch, un 404 llega como lista vacía y se informa abajo.
+    final countries =
+        await _fetchCountries('$_baseUrl/alpha/$encoded', isSearch: true);
+    if (countries.isEmpty) {
+      throw Exception('No se encontró el país con código $normalized.');
+    }
+    return countries.first;
+  }
+
   Future<List<Country>> _fetchCountries(String url,
       {bool isSearch = false}) async {
     try {
@@ -50,6 +65,10 @@ class CountryService {
               .whereType<Map<String, dynamic>>()
               .map((item) => Country.fromJson(item))
               .toList();
+        }
+        // /alpha devuelve un solo objeto en lugar de una lista.
+        if (decoded is Map<String, dynamic>) {
+          return [Country.fromJson(decoded)];
         }
         return const [];
       }
