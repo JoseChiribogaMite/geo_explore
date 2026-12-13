@@ -160,7 +160,8 @@ Rotación A/B/C del equipo: cada estudiante entrega una mejora **funcional** a u
 
 ### PR recibidos en `geo_explore`
 
-Los Pull Requests de B y C se listarán aquí con su autor y enlace una vez recibidos y fusionados.
+- **PR #5** — *refactor: botón de favorito reutilizable* — [@javierfcueva](https://github.com/javierfcueva) (rama `fix/javierfcueva-boton-favorito`, 3 commits, 4 archivos). Estado: abierto, en revisión.
+- **PR #6** — *feat: fronteras navegables en el detalle del país* — [@javierfcueva](https://github.com/javierfcueva) (rama `feature/javierfcueva-fronteras-navegables`, 5 commits, 7 archivos). Estado: abierto, en revisión.
 
 ## 9. Uso de inteligencia artificial
 
