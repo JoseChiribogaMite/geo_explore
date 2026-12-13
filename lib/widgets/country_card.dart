@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
 import '../models/country.dart';
-import '../providers/favorites_provider.dart';
+import 'favorite_button.dart';
 
 /// Tarjeta de país reutilizable (R4).
 class CountryCard extends StatelessWidget {
@@ -44,7 +43,7 @@ class CountryCard extends StatelessWidget {
                   ],
                 ),
               ),
-              _FavoriteButton(code: country.code),
+              FavoriteButton(code: country.code),
             ],
           ),
         ),
@@ -71,45 +70,6 @@ class CountryCard extends StatelessWidget {
         fit: BoxFit.cover,
         errorBuilder: (context, error, stackTrace) => fallback,
       ),
-    );
-  }
-}
-
-/// Botón de favorito que se reconstruye solo cuando cambia su estado,
-/// gracias a [Selector] (no reconstruye toda la tarjeta).
-class _FavoriteButton extends StatelessWidget {
-  final String code;
-
-  const _FavoriteButton({required this.code});
-
-  @override
-  Widget build(BuildContext context) {
-    return Selector<FavoritesProvider, bool>(
-      selector: (context, provider) => provider.isFavorite(code),
-      builder: (context, isFavorite, child) {
-        return IconButton(
-          icon: Icon(
-            isFavorite ? Icons.favorite : Icons.favorite_border,
-            color: isFavorite ? Colors.redAccent : null,
-          ),
-          tooltip: isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos',
-          onPressed: () async {
-            try {
-              await context.read<FavoritesProvider>().toggleFavorite(code);
-            } catch (_) {
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      'No se pudo guardar el favorito. Inténtalo de nuevo.',
-                    ),
-                  ),
-                );
-              }
-            }
-          },
-        );
-      },
     );
   }
 }

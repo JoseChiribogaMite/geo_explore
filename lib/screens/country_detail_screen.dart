@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
 import '../models/country.dart';
-import '../providers/favorites_provider.dart';
+import '../widgets/favorite_button.dart';
 
 /// Pantalla de detalle de un país (R1). Recibe el [Country] por constructor.
 class CountryDetailScreen extends StatelessWidget {
@@ -15,35 +14,7 @@ class CountryDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(country.name),
-        actions: [
-          Selector<FavoritesProvider, bool>(
-            selector: (context, provider) => provider.isFavorite(country.code),
-            builder: (context, isFavorite, child) {
-              return IconButton(
-                icon: Icon(
-                  isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: isFavorite ? Colors.redAccent : null,
-                ),
-                tooltip: isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos',
-                onPressed: () async {
-                  try {
-                    await context
-                        .read<FavoritesProvider>()
-                        .toggleFavorite(country.code);
-                  } catch (_) {
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('No se pudo guardar el favorito.'),
-                        ),
-                      );
-                    }
-                  }
-                },
-              );
-            },
-          ),
-        ],
+        actions: [FavoriteButton(code: country.code)],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
