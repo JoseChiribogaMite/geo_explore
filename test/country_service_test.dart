@@ -79,5 +79,45 @@ void main() {
         throwsA(isA<Exception>()),
       );
     });
+
+    test('fetchByCode consulta /alpha y parsea el objeto', () async {
+      late Uri requestedUrl;
+      final service = CountryService(
+        client: MockClient((request) async {
+          requestedUrl = request.url;
+          final body = jsonEncode({
+            'name': 'Colombia',
+            'alpha3Code': 'COL',
+            'capital': 'Bogotá',
+            'borders': ['BRA', 'ECU', 'PAN', 'PER', 'VEN'],
+          });
+          return http.Response.bytes(utf8.encode(body), 200);
+        }),
+      );
+
+      final country = await service.fetchByCode(' col ');
+
+      expect(requestedUrl.toString(), 'https://www.apicountries.com/alpha/COL');
+      expect(country.code, 'COL');
+      expect(country.capital, 'Bogotá');
+      expect(country.borders, contains('ECU'));
+    });
+
+    test('fetchByCode lanza Exception si el código no existe (404)', () async {
+      final service = CountryService(
+        client: MockClient((request) async => http.Response('Not found', 404)),
+      );
+
+      await expectLater(
+        service.fetchByCode('XXX'),
+        throwsA(
+          isA<Exception>().having(
+            (e) => e.toString(),
+            'mensaje',
+            contains('No se encontró el país con código XXX'),
+          ),
+        ),
+      );
+    });
   });
 }

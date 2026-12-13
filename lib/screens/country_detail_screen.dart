@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/country.dart';
 import '../providers/favorites_provider.dart';
+import '../widgets/border_chips.dart';
 
 /// Pantalla de detalle de un país (R1). Recibe el [Country] por constructor.
 class CountryDetailScreen extends StatelessWidget {
@@ -79,7 +80,10 @@ class CountryDetailScreen extends StatelessWidget {
           ),
           _InfoRow(label: 'Monedas', value: _formatCurrencies()),
           if (country.usesUsd) _buildUsdBadge(),
-          _InfoRow(label: 'Fronteras', value: country.borders.join(', ')),
+          _InfoRow(
+            label: 'Fronteras',
+            child: BorderChips(borders: country.borders),
+          ),
         ],
       ),
     );
@@ -164,12 +168,13 @@ class CountryDetailScreen extends StatelessWidget {
   }
 }
 
-/// Fila informativa del detalle (etiqueta + valor).
+/// Fila informativa del detalle (etiqueta + valor, o un widget en [child]).
 class _InfoRow extends StatelessWidget {
   final String label;
   final String value;
+  final Widget? child;
 
-  const _InfoRow({required this.label, required this.value});
+  const _InfoRow({required this.label, this.value = '', this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -186,7 +191,7 @@ class _InfoRow extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(value.isEmpty ? 'Sin información' : value),
+            child: child ?? Text(value.isEmpty ? 'Sin información' : value),
           ),
         ],
       ),
