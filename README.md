@@ -41,6 +41,7 @@
 - Búsqueda por nombre con `Form` + `TextFormField` y 3 reglas de validación.
 - Navegación lista → detalle pasando el objeto `Country`.
 - Detalle con bandera grande, nombre oficial, código, capital, región, población, idiomas y monedas.
+- Fronteras navegables: cada país vecino aparece como un chip que abre su detalle (`GET /alpha/{código}`).
 - Favoritos compartidos entre pantallas con **Provider** (`ChangeNotifier` + `MultiProvider`).
 - Persistencia local de códigos favoritos con **shared_preferences**.
 - Estados de carga (`LoadingView`), error (`ErrorView` con "Reintentar") y vacío.
@@ -81,7 +82,7 @@ Verificación:
 
 ```bash
 flutter analyze   # 0 issues
-flutter test      # 17 tests, todos pasan
+flutter test      # 32 tests, todos pasan
 ```
 
 ## 7. Investigación aplicada: gestión de estado con Provider
