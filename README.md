@@ -165,7 +165,7 @@ Rotación A/B/C del equipo: cada estudiante entrega una mejora **funcional** a u
 
 ## 9. Uso de inteligencia artificial
 
-Se utilizó **CodeWhale (deepseek-v4-pro)** como asistente de desarrollo para: generar el código base por pasos (modelo, servicio, provider, widgets, pantallas y pruebas) siguiendo `proceso.md`, y mantener la documentación de continuidad. Todo el código fue revisado, ejecutado, probado (`flutter analyze`, `flutter test`) y commiteado por el estudiante. La declaración completa y firmada se incluye en el informe PDF.
+Se utilizó **CodeWhale (deepseek-v4-pro)** como asistente para: análisis de código, creación de códigos base, análisis de seguridad, investigación y análisis de conceptos y bases del desarrollo. Todo el código fue revisado, ejecutado, probado (`flutter analyze`, `flutter test`) y commiteado por el estudiante. La declaración completa y firmada se incluye en el informe PDF.
 
 ## 10. APK o video de demostración
 
