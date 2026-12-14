@@ -172,3 +172,5 @@ Se utilizó **CodeWhale (deepseek-v4-pro)** como asistente para: análisis de c�
 - **APK en GitHub Releases:** [app-release.apk — v1.0.0](https://github.com/JoseChiribogaMite/geo_explore/releases/tag/v1.0.0) (47.8 MB, publicada el 2026-12-11).
   - SHA-256: `f80d52cbaeb1b2fef70f52a3e06caa418698c480ce8329b3ef534c1b449c88a3`
 - **Video demo (2–3 min):** no requerido (Opción 1: APK publicada en Releases).
+
+![Release v1.0.0 en GitHub](docs/screenshots/releases.jpeg)
